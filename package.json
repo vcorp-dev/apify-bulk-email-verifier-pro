@@ -1,0 +1,45 @@
+{
+  "name": "@vcorp-dev/apify-bulk-email-verifier-pro",
+  "mcpName": "io.github.vcorp-dev/bulk-email-verifier-pro",
+  "version": "1.0.0",
+  "description": "Fast, zero-proxy 6-layer bulk email verifier, MX/SPF/DMARC checker, disposable & role detector, Standby REST API, and Streamable HTTP MCP server (256 MB RAM, $0.40/1k emails).",
+  "type": "module",
+  "license": "MIT",
+  "author": "VCorp Labs <agentvcorp@gmail.com> (https://github.com/vcorp-dev)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vcorp-dev/apify-bulk-email-verifier-pro"
+  },
+  "homepage": "https://github.com/vcorp-dev/apify-bulk-email-verifier-pro#readme",
+  "bugs": {
+    "url": "https://github.com/vcorp-dev/apify-bulk-email-verifier-pro/issues"
+  },
+  "keywords": [
+    "email-verifier",
+    "email-validation",
+    "bulk-email-verifier",
+    "mx-lookup",
+    "spf",
+    "dmarc",
+    "disposable-email",
+    "apify",
+    "apify-actor",
+    "mcp",
+    "model-context-protocol",
+    "pay-per-event"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "main": "./src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "serve": "node src/http-server.js",
+    "test": "node --test tests/verifier.test.js tests/ssrf.test.js tests/smtp-probe.test.js tests/billing.test.js tests/pipeline.test.js tests/server.test.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.0",
+    "apify": "^3.8.0",
+    "zod": "^3.25.0"
+  }
+}

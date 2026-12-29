@@ -1,0 +1,25 @@
+{
+  "actorSpecification": 1,
+  "name": "bulk-email-verifier-pro",
+  "title": "Bulk Email Verifier Pro — 6-Layer DNS/MX/SPF/DMARC & MCP",
+  "description": "Zero-proxy DNS/MX-level 6-layer bulk email verifier & Streamable HTTP MCP server. Validates syntax, disposable/free/role accounts, typo fixes, live MX/Null-MX, SPF/DMARC/MTA-STS, provider fingerprinting, plus opt-in SSRF-safe SMTP probe. 256 MB RAM, $0.40/1k.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "usesStandbyMode": true,
+  "webServerMcpPath": "/mcp",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 512,
+  "defaultRunOptions": {
+    "build": "latest",
+    "memoryMbytes": 256,
+    "timeoutSecs": 600
+  }
+}

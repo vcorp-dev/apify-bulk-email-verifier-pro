@@ -1,0 +1,63 @@
+{
+  "title": "Bulk Email Verifier Pro Input",
+  "description": "Verify up to 10,000 email addresses per batch run across 6 layers (syntax, disposable/free/typo, role account, live MX/Null-MX + provider fingerprint, SPF/DMARC/MTA-STS, and optional SSRF-safe SMTP probe). Blank rows are ignored at $0 cost; syntax-invalid rows are normalized and returned with verdict=\"invalid\" (billed as email-verified).",
+  "type": "object",
+  "schemaVersion": 1,
+  "required": ["emails"],
+  "properties": {
+    "emails": {
+      "title": "Email addresses",
+      "type": "array",
+      "description": "List of email addresses to verify (up to 10,000 per batch run; Standby REST/MCP requests are capped at 100 emails per call). Blank/whitespace-only entries are skipped without billing.",
+      "editor": "stringList",
+      "maxItems": 10000,
+      "prefill": [
+        "test@stripe.com",
+        "info@google.com",
+        "user@mailinator.com",
+        "bad@gmial.com"
+      ]
+    },
+    "concurrency": {
+      "title": "Concurrency",
+      "type": "integer",
+      "description": "Maximum number of emails processed concurrently (1–20). DNS results are cached per domain within each run.",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 20
+    },
+    "timeoutMs": {
+      "title": "DNS / Probe Timeout (ms)",
+      "type": "integer",
+      "description": "Per-query DNS (and optional SMTP) timeout in milliseconds (1000–8000).",
+      "default": 4000,
+      "minimum": 1000,
+      "maximum": 8000
+    },
+    "checkMtaSts": {
+      "title": "Check MTA-STS TXT record",
+      "type": "boolean",
+      "description": "Also query _mta-sts.<domain> TXT record (cached per domain).",
+      "default": false
+    },
+    "enableSmtpProbe": {
+      "title": "Enable optional SMTP RCPT TO probe",
+      "type": "boolean",
+      "description": "Disabled by default because most cloud environments block outbound TCP port 25. When enabled, performs SSRF-safe MX IP pinning and reports smtpStatus honestly (including \"blocked_egress\" if port 25 is blocked).",
+      "default": false
+    },
+    "deduplicate": {
+      "title": "Deduplicate normalized emails",
+      "type": "boolean",
+      "description": "Skip duplicate emails within the same run using canonical key normalization (trim whitespace, lowercase local-part and domain, strip trailing dots, and convert IDN domains to punycode) so you are never billed twice for duplicates.",
+      "default": true
+    },
+    "stateKey": {
+      "title": "Incremental State Key (batch mode)",
+      "type": "string",
+      "description": "Optional key (1–64 chars: A-Z, a-z, 0-9, ., _, -) in persistent KV store \"bulk-email-verifier-state\" to skip emails already verified in prior batch runs. Reserved keys \"RUN_SUMMARY\", \"INPUT\", and \"OUTPUT\" are rejected. Disabled in Standby mode.",
+      "editor": "textfield",
+      "pattern": "^[A-Za-z0-9._-]{1,64}$"
+    }
+  }
+}

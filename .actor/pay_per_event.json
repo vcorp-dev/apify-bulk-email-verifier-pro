@@ -1,0 +1,12 @@
+{
+  "actor-start": {
+    "eventTitle": "Actor run start",
+    "eventDescription": "Charged once per batch run or Standby API/MCP verification request. Covers initialization and in-run DNS caching.",
+    "eventPriceUsd": 0.0005
+  },
+  "email-verified": {
+    "eventTitle": "Email verified",
+    "eventDescription": "Charged once per non-blank email verified ($0.40 per 1,000 emails). Blank/whitespace rows are skipped free; syntax-invalid rows are charged because syntax normalization and typo analysis are performed.",
+    "eventPriceUsd": 0.0004
+  }
+}

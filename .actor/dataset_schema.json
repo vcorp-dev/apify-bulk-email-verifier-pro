@@ -1,0 +1,82 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "email": { "type": "string" },
+      "normalizedEmail": { "type": ["string", "null"] },
+      "localPart": { "type": ["string", "null"] },
+      "domain": { "type": ["string", "null"] },
+      "asciiDomain": { "type": ["string", "null"] },
+      "verdict": { "type": "string", "enum": ["valid", "risky", "invalid", "unknown"] },
+      "score": { "type": "integer", "minimum": 0, "maximum": 100 },
+      "reasons": { "type": "array", "items": { "type": "string" } },
+      "syntaxValid": { "type": "boolean" },
+      "isDisposable": { "type": "boolean" },
+      "isFreeProvider": { "type": "boolean" },
+      "isRoleAccount": { "type": "boolean" },
+      "didYouMean": { "type": ["string", "null"] },
+      "hasMx": { "type": "boolean" },
+      "nullMx": { "type": "boolean" },
+      "hasAddressFallback": { "type": "boolean" },
+      "mxHosts": { "type": "array", "items": { "type": "string" } },
+      "emailProvider": { "type": "string" },
+      "hasSpf": { "type": "boolean" },
+      "spfRecord": { "type": ["string", "null"] },
+      "hasDmarc": { "type": "boolean" },
+      "dmarcPolicy": { "type": ["string", "null"] },
+      "dmarcRecord": { "type": ["string", "null"] },
+      "hasMtaSts": { "type": ["boolean", "null"] },
+      "mtaStsRecord": { "type": ["string", "null"] },
+      "smtpStatus": {
+        "type": "string",
+        "enum": ["skipped", "blocked_egress", "deliverable", "undeliverable", "catch_all", "unknown"]
+      },
+      "smtpDetail": { "type": ["string", "null"] },
+      "dnsCached": { "type": "boolean" },
+      "checkedAt": { "type": "string" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Verification Overview",
+      "transformation": {
+        "fields": [
+          "email",
+          "verdict",
+          "score",
+          "emailProvider",
+          "hasMx",
+          "isDisposable",
+          "isFreeProvider",
+          "isRoleAccount",
+          "hasSpf",
+          "hasDmarc",
+          "dmarcPolicy",
+          "didYouMean",
+          "smtpStatus",
+          "reasons"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "email": { "label": "Email", "format": "text" },
+          "verdict": { "label": "Verdict", "format": "text" },
+          "score": { "label": "Score", "format": "number" },
+          "emailProvider": { "label": "Provider", "format": "text" },
+          "hasMx": { "label": "MX", "format": "boolean" },
+          "isDisposable": { "label": "Disposable", "format": "boolean" },
+          "isFreeProvider": { "label": "Free Mail", "format": "boolean" },
+          "isRoleAccount": { "label": "Role", "format": "boolean" },
+          "hasSpf": { "label": "SPF", "format": "boolean" },
+          "hasDmarc": { "label": "DMARC", "format": "boolean" },
+          "dmarcPolicy": { "label": "DMARC Policy", "format": "text" },
+          "didYouMean": { "label": "Did You Mean", "format": "text" },
+          "smtpStatus": { "label": "SMTP", "format": "text" },
+          "reasons": { "label": "Reasons", "format": "array" }
+        }
+      }
+    }
+  }
+}

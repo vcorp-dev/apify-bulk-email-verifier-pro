@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.vcorp-dev/bulk-email-verifier-pro",
+  "title": "Bulk Email Verifier Pro MCP Server",
+  "description": "Zero-proxy 6-layer bulk email verifier over Streamable HTTP MCP: syntax, disposable/free/role classification, typo suggestions, live DNS MX/Null-MX, provider fingerprinting, SPF/DMARC/MTA-STS, and optional SSRF-safe SMTP probe.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/vcorp-dev/apify-bulk-email-verifier-pro",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://grant-mckinsey--bulk-email-verifier-pro.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API token (Bearer <APIFY_TOKEN>) required for Apify Standby access.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
